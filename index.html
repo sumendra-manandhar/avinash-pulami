@@ -321,6 +321,7 @@ footer .cols a,footer .cols span{display:block;text-decoration:none;margin-botto
 footer .cols a:hover{color:var(--ink)}
 .credits{font-size:12px;color:var(--muted);margin-top:24px;line-height:1.7}
 .credits a{color:inherit}
+.credits summary{cursor:pointer;list-style:none;display:inline-block}.credits summary::-webkit-details-marker{display:none}.credits p{margin-top:8px}
 
 .float{position:fixed;right:20px;bottom:20px;z-index:40;width:54px;height:54px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(16px);pointer-events:none;transition:all .35s}
 .float.show{opacity:1;transform:none;pointer-events:auto}
@@ -605,7 +606,6 @@ footer .cols a:hover{color:var(--ink)}
       <div class="chips" id="chips"></div>
       <div class="grid" id="grid"></div>
       <div style="display:flex;justify-content:center;margin-top:10px"><button class="btn btn-line" id="moreBtn" hidden>Show more photos</button></div>
-      <p class="small" id="demoNote" hidden>These are sample photos of the same trails from Wikimedia Commons. Avinash’s own photos replace them once his Google Drive folder is connected.</p>
     </div>
   </section>
 
@@ -679,7 +679,7 @@ footer .cols a:hover{color:var(--ink)}
         <div><h4>Licences</h4><span>Trekking No. 15001</span><span>Tourist No. 3639</span></div>
       </div>
     </div>
-    <p class="credits" id="credits"></p>
+    <details class="credits"><summary>Photo credits</summary><p id="credits"></p></details>
   </div>
 </footer>
 
@@ -860,7 +860,7 @@ function setData(albums, isLive, profile) {
   if (!isLive) { const o = [], q = albums.map(a => a.photos.map(p => ({...p, album: a.name}))); while (q.some(x => x.length)) q.forEach(x => x.length && o.push(x.shift())); ALL = o; }
   $('#sync').classList.toggle('demo', !isLive);
   $('#sync span').textContent = isLive ? `Updated from Google Drive · ${ALL.length} photos` : 'Sample photos for now';
-  $('#demoNote').hidden = isLive;
+  $('#sync').hidden = !isLive;
   if (profile) {
     const p = {id: profile, caption: 'Avinash Pulami'};
     document.querySelectorAll('.av').forEach(a => a.innerHTML = imgTag(p, 300));
@@ -996,7 +996,7 @@ async function copy(text, btn) {
   const old = btn.innerHTML; btn.innerHTML = ico('check') + '<span>Copied</span>'; setTimeout(() => btn.innerHTML = old, 1600);
 }
 $('#igCopy').onclick = e => copy(igUrl, e.currentTarget);
-$('#credits').innerHTML = 'Sample photos from Wikimedia Commons, used under their Creative Commons licences (author named on each source page): ' + Object.values(PH).map(v => `<a href="${esc(W(v[1]))}" target="_blank" rel="noopener">${esc(v[0])}</a>`).join(', ') + '.';
+$('#credits').innerHTML = 'Some trail photos via Wikimedia Commons under Creative Commons licences: ' + Object.values(PH).map(v => `<a href="${esc(W(v[1]))}" target="_blank" rel="noopener">${esc(v[0])}</a>`).join(', ') + '.';
 
 $('#menuBtn').onclick = () => { const o = $('#menu').classList.toggle('open'); $('#nav').classList.toggle('open', o); $('#menuBtn').setAttribute('aria-expanded', o); };
 $('#menu').addEventListener('click', e => { if (e.target.tagName === 'A') { $('#menu').classList.remove('open'); $('#nav').classList.remove('open'); } });
