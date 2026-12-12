@@ -679,7 +679,7 @@ footer .cols a:hover{color:var(--ink)}
         <div><h4>Licences</h4><span>Trekking No. 15001</span><span>Tourist No. 3639</span></div>
       </div>
     </div>
-    <details class="credits"><summary>Photo credits</summary><p id="credits"></p></details>
+    <p class="credits"><a href="credits.html">Photo credits</a></p>
   </div>
 </footer>
 
@@ -996,7 +996,6 @@ async function copy(text, btn) {
   const old = btn.innerHTML; btn.innerHTML = ico('check') + '<span>Copied</span>'; setTimeout(() => btn.innerHTML = old, 1600);
 }
 $('#igCopy').onclick = e => copy(igUrl, e.currentTarget);
-$('#credits').innerHTML = 'Some trail photos via Wikimedia Commons under Creative Commons licences: ' + Object.values(PH).map(v => `<a href="${esc(W(v[1]))}" target="_blank" rel="noopener">${esc(v[0])}</a>`).join(', ') + '.';
 
 $('#menuBtn').onclick = () => { const o = $('#menu').classList.toggle('open'); $('#nav').classList.toggle('open', o); $('#menuBtn').setAttribute('aria-expanded', o); };
 $('#menu').addEventListener('click', e => { if (e.target.tagName === 'A') { $('#menu').classList.remove('open'); $('#nav').classList.remove('open'); } });
