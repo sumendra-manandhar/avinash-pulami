@@ -1,0 +1,6 @@
+{
+  "name": "avinash-pulami-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}
