@@ -237,7 +237,7 @@ em{font-style:italic}
 
 /* instagram */
 .ig{border-top:1px solid var(--line)}
-.ig .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,6vw,90px);align-items:center}
+.ig .wrap{display:grid;grid-template-columns:1fr auto;gap:clamp(30px,6vw,90px);align-items:center}
 .ig h2{margin:14px 0 18px}
 .ig .handle{font-size:15px;font-weight:500}
 .igcard{margin-top:28px;display:flex;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -245,14 +245,19 @@ em{font-style:italic}
 .igcard .qr svg{width:100%;height:100%}
 .igcard p{font-size:14px;color:var(--soft)}
 .igacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.igp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 0 0;overflow:hidden}
-.igph{display:flex;gap:22px;align-items:center;padding:0 22px 18px}
-.igav{text-decoration:none;width:86px;height:86px;flex:none;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);display:block}
+.mock{position:relative;width:350px;max-width:100%;height:min(700px,82vh);min-height:560px;padding:11px;border-radius:48px;background:#15181b;box-shadow:0 0 0 2px #2b3036,0 40px 80px -30px rgba(0,0,0,.45);justify-self:center}
+.mock::before{content:"";position:absolute;left:50%;top:11px;width:104px;height:26px;margin-left:-52px;background:#15181b;border-radius:0 0 16px 16px;z-index:3}
+.mock::after{content:"";position:absolute;right:-4px;top:140px;width:4px;height:64px;border-radius:0 3px 3px 0;background:#2b3036}
+.screen{width:100%;height:100%;border-radius:38px;background:#fff;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.igp{background:#fff;padding:44px 0 0;min-height:100%}
+.igph{display:flex;gap:16px;align-items:center;padding:0 16px 16px}
+.igav{text-decoration:none;width:74px;height:74px;flex:none;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);display:block}
 .igav .ava{width:100%;height:100%;border:3px solid #fff;font-size:22px}
 .igpm{min-width:0}
-.igpn{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.igpn b{font-size:18px;font-weight:600}
+.igpn{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.igpn b{font-size:16px;font-weight:600}
 .igfb{background:#0095f6;color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 16px;border-radius:8px}.igfb:hover{background:#1877f2}
-.igstats{display:flex;gap:18px;font-size:14px;margin-top:8px;color:var(--soft)}.igstats b{color:var(--ink);font-weight:600}
+.igstats{display:flex;gap:12px;font-size:13px;margin-top:8px;color:var(--soft)}.igstats b{color:var(--ink);font-weight:600}
 .igbio{font-size:14px;margin-top:6px;color:var(--soft);white-space:pre-line}
 .igtabs{display:flex;justify-content:center;border-top:1px solid #dbdbdb}
 .igtabs span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:12px 0;border-top:1px solid var(--ink);margin-top:-1px}
@@ -261,11 +266,13 @@ em{font-style:italic}
 .iggrid a{position:relative}
 .iggrid .t{position:absolute;right:8px;top:8px;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}.iggrid .t .icon{width:20px;height:20px}
 .igmore{margin:14px auto 18px;display:flex}
-.igp .igembeds{padding:10px 18px 18px}
-.igp.sk{padding:12px}
+.igp .igembeds{padding:0 0 10px}
+.igp .igembeds .instagram-media{border:0!important;border-radius:0!important;box-shadow:none!important;max-width:100%!important}
+.igp .igfall{border-radius:0;aspect-ratio:auto;height:480px}
+.igp.sk{padding:40px 6px 6px}
 .igp.sk>.igph,.igp.sk>.igtabs,.igp.sk>.iggrid,.igp.sk>.igembeds,.igp.sk>.igmore{display:none!important}
 .igp .sk-instagram-feed{min-height:420px}
-@media (max-width:600px){.igph{gap:16px;padding:0 16px 16px}.igav{width:72px;height:72px}.igp{border-radius:12px}}
+@media (max-width:860px){.ig .wrap{grid-template-columns:1fr}.mock{height:620px;min-height:0}}
 .iggrid a{aspect-ratio:1;overflow:hidden;position:relative;background:#d9d4c9}
 .iggrid img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s}
 .iggrid a:hover img{transform:scale(1.05);filter:brightness(.85)}
@@ -618,6 +625,8 @@ footer .cols a:hover{color:var(--ink)}
         </div>
         <div class="others" id="others"></div>
       </div>
+      <div class="mock" aria-label="Avinash’s Instagram">
+      <div class="screen">
       <div class="igp" id="igp">
         <div class="igph">
           <a class="igav" id="igAv" target="_blank" rel="noopener"><span class="ava av">AP</span></a>
@@ -630,6 +639,8 @@ footer .cols a:hover{color:var(--ink)}
         <div class="igtabs"><span aria-current="true"><svg class="icon" data-i="grid"></svg>Posts</span></div>
         <div class="iggrid" id="igGrid"></div>
         <button class="btn btn-line igmore" id="igMore" hidden>Show more posts</button>
+      </div>
+      </div>
       </div>
     </div>
     <div class="wrap"><div class="embeds" id="embeds"></div></div>
@@ -1055,7 +1066,8 @@ renderTreks();
   const ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't');
   const size = () => { const d = Math.min(devicePixelRatio, 1.25) * .6; c.width = c.clientWidth * d; c.height = c.clientHeight * d; gl.viewport(0, 0, c.width, c.height); gl.uniform2f(ur, c.width, c.height); };
   let vis = false, raf = 0, t0 = performance.now();
-  const draw = () => { if (!vis) return; gl.uniform1f(ut, (performance.now() - t0) / 1000 + 20); gl.drawArrays(gl.TRIANGLES, 0, 3); raf = requestAnimationFrame(draw); };
+  let cw = 0, ch = 0;
+  const draw = () => { if (!vis) return; if (c.clientWidth !== cw || c.clientHeight !== ch) { cw = c.clientWidth; ch = c.clientHeight; size(); } gl.uniform1f(ut, (performance.now() - t0) / 1000 + 20); gl.drawArrays(gl.TRIANGLES, 0, 3); raf = requestAnimationFrame(draw); };
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { size(); c.classList.add('on'); cancelAnimationFrame(raf); draw(); } }, { rootMargin: '100px' }).observe(c);
   addEventListener('resize', () => vis && size());
 })();
