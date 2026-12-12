@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avinash Pulami · Licensed trekking and tourist guide, Nepal</title>
 <meta name="description" content="Avinash Pulami is a Government of Nepal licensed trekking guide (No. 15001) and tourist guide (No. 3639) from Kathmandu. Private treks from the Kathmandu Valley to Everest and Annapurna.">
 <meta property="og:title" content="Avinash Pulami · Trekking guide, Nepal">
@@ -23,7 +23,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-html{scroll-behavior:smooth;scroll-padding-top:68px}
+html{scroll-behavior:smooth;scroll-padding-top:68px;overflow-x:clip}
+body{overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -52,7 +53,7 @@ em{font-style:italic}
 [data-reveal].in{opacity:1;transform:none}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s,color .3s;border-bottom:1px solid transparent;color:#fff}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top);transition:background .3s,border-color .3s,color .3s;border-bottom:1px solid transparent;color:#fff}
 .nav.solid{background:rgba(245,243,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line);color:var(--ink)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
 .brand{font-family:var(--serif);font-size:24px;text-decoration:none;white-space:nowrap}
@@ -1020,7 +1021,7 @@ const waitLoad = () => document.body.classList.contains('loading') ? setTimeout(
 const band = $('#bandImg'), heroBg = $('#heroBg');
 function onScroll() {
   const y = scrollY;
-  $('#nav').classList.toggle('solid', y > innerHeight * .8);
+  $('#nav').classList.toggle('solid', y > (innerWidth < 860 ? 40 : innerHeight * .8));
   $('#floatWa').classList.toggle('show', y > innerHeight * .7);
   if (reduce) return;
   if (y < innerHeight * 1.2) heroBg.style.transform = `translateY(${y * .2}px)`;
