@@ -304,6 +304,7 @@ em{font-style:italic}
 .msg .who{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .ava{width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:500;overflow:hidden;flex:none}
 .ava img{width:100%;height:100%;object-fit:cover}
+.av img{background:#efe9de;object-position:50% 30%}
 .msg .who small{display:block;color:var(--muted);font-size:13px}
 .msg textarea{width:100%;min-height:230px;margin-top:14px;border:0;resize:vertical;font:15px/1.6 var(--sans);color:var(--ink);background:#f7f5f0;border-radius:6px;padding:14px}
 .msg textarea:focus{outline:2px solid var(--accent)}
@@ -987,7 +988,7 @@ const hello = waUrl('Namaste Avinash! I found your website and would love to say
 $('#navWa').href = hello; $('#navWa').insertAdjacentHTML('afterbegin', ico('wa')); $('#floatWa').href = hello; $('#floatWa').innerHTML = ico('wa');
 $('#menuBtn').innerHTML = ico('menu'); $('#lbClose').innerHTML = $('#tkClose').innerHTML = ico('x'); $('#lbPrev').innerHTML = ico('l'); $('#lbNext').innerHTML = ico('r');
 document.querySelectorAll('.phone').forEach(p => p.textContent = phone);
-document.querySelectorAll('.av').forEach(a => a.innerHTML = '<img src="img/avinash.webp" alt="Avinash Pulami">');
+document.querySelectorAll('.av').forEach(a => a.innerHTML = '<img src="img/avinash-cut.webp" alt="Avinash Pulami">');
 const qrIo = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; qrIo.disconnect();
   const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; sc.async = true;
   sc.onload = () => { try { const q = qrcode(0, 'M'); q.addData(igUrl); q.make(); $('#qr').innerHTML = q.createSvgTag({scalable: true, margin: 0}); } catch (e) { $('#qr').hidden = true; } };
