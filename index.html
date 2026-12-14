@@ -1187,7 +1187,7 @@ addEventListener('DOMContentLoaded', () => {
   const afterLoad = fn => { const t = () => document.body.classList.contains('loading') ? setTimeout(t, 60) : fn(); t(); };
 
   /* marquee of trail names (works without Motion) */
-  const names = ['Lukla','<i>Namche</i>','Tengboche','<i>Daal bhaat power, 24 hour</i>','Dingboche','<i>Gokyo</i>','Kala Patthar','Ghorepani','<i>Manang</i>','Thorong La','<i>No shower, still smells like flower</i>','Mardi Himal','<i>Bhaktapur</i>'];
+  const names = ['Lukla','<i>Namche</i>','Tengboche','<i>Everest Base Camp</i>','Dingboche','<i>Gokyo</i>','Kala Patthar','Ghorepani','<i>Manang</i>','Thorong La','<i>Poon Hill</i>','Mardi Himal','<i>Bhaktapur</i>'];
   const tr = $('#marq'); tr.innerHTML = (names.map(n => `<span>${n}</span>`).join('')).repeat(2);
   let mx = 0, vel = 0, lastY = scrollY;
   const loop = () => { const half = tr.scrollWidth / 2; const d = scrollY - lastY; lastY = scrollY; vel += (d * .4 - vel) * .1;
