@@ -140,7 +140,7 @@ em{font-style:italic}
 .jhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;border-top:1px solid var(--line);padding-top:28px}
 .jhead p{max-width:380px;color:var(--soft)}
 .jgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,5vw,80px)}
-.jframe{position:sticky;top:90px;height:calc(100vh - 130px);max-height:760px;border-radius:6px;overflow:hidden;background:#d9d4c9}
+.jframe{cursor:pointer;position:sticky;top:90px;height:calc(100vh - 130px);max-height:760px;border-radius:6px;overflow:hidden;background:#d9d4c9}
 .jframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1s ease,transform 6s ease}
 .jframe img.on{opacity:1;transform:scale(1)}
 .jframe .where{position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
@@ -837,7 +837,9 @@ const imgTag = (p, w) => `<img src="${esc(src(p, w))}" ${p.id ? `onerror="this.o
 $('#chapters').innerHTML = CHAPTERS.map((c, i) => `<article class="chap${i ? '' : ' on'}" data-c="${i}"><img class="mimg" src="img/sm/${c.img}.jpg" alt="${esc(PH[c.img][0])}" loading="lazy"><p class="n"><b>${c.no}</b><span>${c.place}</span><span>·</span><span>${c.alt}</span></p><h3>${c.title}</h3><p>${c.text}</p><a class="link" href="#trips" data-open="${c.trek}">See this trip ${ico('arrow')}</a></article>`).join('');
 $('#jframe').insertAdjacentHTML('afterbegin', CHAPTERS.map((c, i) => `<img src="img/${c.img}.jpg" alt="" class="${i ? '' : 'on'}" loading="${i ? 'lazy' : 'eager'}">`).join(''));
 $('#jprog').innerHTML = CHAPTERS.map((_, i) => `<i class="${i ? '' : 'done'}"></i>`).join('');
+let CUR_CHAP = 0;
 function setChap(i) {
+  CUR_CHAP = i;
   document.querySelectorAll('#jframe img').forEach((im, k) => im.classList.toggle('on', k === i));
   document.querySelectorAll('#jprog i').forEach((b, k) => b.classList.toggle('done', k <= i));
   document.querySelectorAll('.chap').forEach((c, k) => c.classList.toggle('on', k === i));
@@ -846,6 +848,7 @@ function setChap(i) {
 setChap(0);
 const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setChap(+e.target.dataset.c); }), {rootMargin: '-45% 0px -45% 0px'});
 document.querySelectorAll('.chap').forEach(c => cio.observe(c));
+$('#jframe').addEventListener('click', () => openTrek(CHAPTERS[CUR_CHAP].trek, $('#jframe')));
 $('#chapters').addEventListener('click', e => { const a = e.target.closest('[data-open]'); if (a) { e.preventDefault(); openTrek(a.dataset.open, a); } });
 
 /* gallery data */
@@ -1243,7 +1246,7 @@ addEventListener('DOMContentLoaded', () => {
   const grow = (on, label) => { cur.classList.toggle('big', on); cur.querySelector('span').textContent = label || 'View';
     animate(cur, { width: on ? 64 : 12, height: on ? 64 : 12, marginLeft: on ? -32 : -6, marginTop: on ? -32 : -6, backgroundColor: on ? '#0b6e62' : '#16191d' }, { type: 'spring', stiffness: 300, damping: 24 }); };
   document.addEventListener('mouseover', e => { const t = e.target.closest('.ph, .trip, .iggrid a, .jframe');
-    if (t) grow(true, t.classList.contains('trip') ? 'Open' : t.closest('.iggrid') ? 'Follow' : 'View'); });
+    if (t) grow(true, t.classList.contains('trip') || t.classList.contains('jframe') ? 'Open' : t.closest('.iggrid') ? 'Follow' : 'View'); });
   document.addEventListener('mouseout', e => { const t = e.target.closest('.ph, .trip, .iggrid a, .jframe'); if (t && !t.contains(e.relatedTarget)) grow(false); });
   const hideNear = (on) => animate(cur, { scale: on ? 0 : 1 }, { duration: .2 });
   document.addEventListener('mouseover', e => { if (e.target.closest('a.btn, button.btn, .navbtn, .ib, .opt, .filters button, .chips button, textarea')) hideNear(true); });
